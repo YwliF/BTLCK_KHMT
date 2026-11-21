@@ -1,0 +1,34 @@
+{
+  "seeds": [11, 29],
+  "model_timeout": 12,
+  "suites": [
+    {
+      "name": "main",
+      "seconds": 2.0,
+      "instances": [[2, 2, 3], [2, 2, 4], [2, 3, 2], [3, 3, 4], [4, 3, 4], [4, 4, 5], [5, 3, 6], [6, 3, 6]],
+      "runs": [
+        {"solver": "g3"}, {"solver": "cadical195"}, {"solver": "m22"},
+        {"method": "cplex-mip"}, {"method": "cplex-cp"}, {"method": "gurobi"}, {"method": "cp-sat"}
+      ]
+    },
+    {
+      "name": "encoding",
+      "seconds": 2.0,
+      "instances": [[2, 2, 3], [2, 2, 4], [3, 3, 4], [4, 4, 5], [5, 3, 6], [6, 3, 6]],
+      "runs": [
+        {}, {"size": "sequential"}, {"size": "cardnet"}, {"size": "totalizer"},
+        {"pairs": "meet"}, {"amo": "binary"}, {"amo": "commander"}, {"amo": "product"},
+        {"amo": "sequential"}, {"symmetry": false}
+      ]
+    },
+    {
+      "name": "paper",
+      "seconds": 5.0,
+      "instances": [[6, 3, 8], [8, 4, 8], [9, 9, 10]],
+      "runs": [
+        {"solver": "m22"}, {"solver": "m22", "pairs": "meet", "amo": "sequential"},
+        {"method": "cplex-cp"}, {"method": "cp-sat"}, {"method": "gurobi"}, {"method": "cplex-mip"}
+      ]
+    }
+  ]
+}

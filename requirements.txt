@@ -1,0 +1,9 @@
+python-sat>=1.9.dev16
+psutil>=5.9
+gurobipy
+cplex
+docplex
+ortools
+cnsplots==0.8.0
+matplotlib
+pytest

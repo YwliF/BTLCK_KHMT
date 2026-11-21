@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "social-golfer-study"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["python-sat>=1.9.dev16", "psutil>=5.9"]
+
+[project.optional-dependencies]
+exact = ["gurobipy", "cplex", "docplex", "ortools"]
+plots = ["cnsplots==0.8.0", "matplotlib"]
+test = ["pytest"]
+
+[project.scripts]
+sgp = "sgp.cli:main"
+
+[tool.setuptools]
+packages = ["sgp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

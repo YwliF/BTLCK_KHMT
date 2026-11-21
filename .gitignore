@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+tmp/
+*.egg-info/
+/*.pdf
+/gurobi.log
+report/main.pdf
+report/*.abs
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk

@@ -1,0 +1,232 @@
+{
+  "started_utc": "2026-11-21T08:18:15.039015+00:00",
+  "python": "3.13.15",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "physical_cores": 6,
+  "logical_cores": 12,
+  "ram_bytes": 16328318976,
+  "packages": {
+    "python-sat": "1.9.dev16",
+    "gurobipy": "13.0.3",
+    "cplex": "22.2.0.1",
+    "docplex": "2.32.264",
+    "ortools": "9.15.6755",
+    "psutil": "7.2.2"
+  },
+  "sat_engines": {
+    "g3": "Glucose 3 via PySAT",
+    "cadical195": "CaDiCaL 1.9.5 via PySAT",
+    "m22": "MiniSat 2.2 via PySAT"
+  },
+  "licenses": {
+    "gurobi": {
+      "status": "OK",
+      "version": "13.0.3",
+      "license_type": "Academic",
+      "linear_limit": null
+    },
+    "cplex-mip": {
+      "status": "OK",
+      "version": "22.2.0.0",
+      "license_type": "Unclassified (Community bound applied)",
+      "linear_limit": 1000
+    },
+    "cplex-cp": {
+      "status": "OK",
+      "version": "22.2.0.0",
+      "license_type": "Non-Community (edition subtype undisclosed)",
+      "search_bits_limit": null
+    }
+  },
+  "configuration": {
+    "seeds": [
+      11,
+      29
+    ],
+    "model_timeout": 12,
+    "suites": [
+      {
+        "name": "main",
+        "seconds": 2.0,
+        "instances": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            3,
+            4
+          ],
+          [
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            5
+          ],
+          [
+            5,
+            3,
+            6
+          ],
+          [
+            6,
+            3,
+            6
+          ]
+        ],
+        "runs": [
+          {
+            "solver": "g3"
+          },
+          {
+            "solver": "cadical195"
+          },
+          {
+            "solver": "m22"
+          },
+          {
+            "method": "cplex-mip"
+          },
+          {
+            "method": "cplex-cp"
+          },
+          {
+            "method": "gurobi"
+          },
+          {
+            "method": "cp-sat"
+          }
+        ]
+      },
+      {
+        "name": "encoding",
+        "seconds": 2.0,
+        "instances": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            5
+          ],
+          [
+            5,
+            3,
+            6
+          ],
+          [
+            6,
+            3,
+            6
+          ]
+        ],
+        "runs": [
+          {},
+          {
+            "size": "sequential"
+          },
+          {
+            "size": "cardnet"
+          },
+          {
+            "size": "totalizer"
+          },
+          {
+            "pairs": "meet"
+          },
+          {
+            "amo": "binary"
+          },
+          {
+            "amo": "commander"
+          },
+          {
+            "amo": "product"
+          },
+          {
+            "amo": "sequential"
+          },
+          {
+            "symmetry": false
+          }
+        ]
+      },
+      {
+        "name": "paper",
+        "seconds": 5.0,
+        "instances": [
+          [
+            6,
+            3,
+            8
+          ],
+          [
+            8,
+            4,
+            8
+          ],
+          [
+            9,
+            9,
+            10
+          ]
+        ],
+        "runs": [
+          {
+            "solver": "m22"
+          },
+          {
+            "solver": "m22",
+            "pairs": "meet",
+            "amo": "sequential"
+          },
+          {
+            "method": "cplex-cp"
+          },
+          {
+            "method": "cp-sat"
+          },
+          {
+            "method": "gurobi"
+          },
+          {
+            "method": "cplex-mip"
+          }
+        ]
+      }
+    ]
+  },
+  "planned_runs": 186,
+  "workers_per_solver": 1,
+  "concurrent_runs": 1
+}
