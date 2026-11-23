@@ -4,6 +4,4 @@ gurobipy
 cplex
 docplex
 ortools
-cnsplots==0.8.0
-matplotlib
 pytest

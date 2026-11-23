@@ -1,0 +1,17 @@
+{
+  "seeds": [11],
+  "model_timeout": 20,
+  "suites": [
+    {
+      "name": "extension",
+      "seconds": 20.0,
+      "instances": [[8, 4, 5], [6, 3, 8], [8, 4, 8]],
+      "runs": [
+        {"solver": "m22"},
+        {"solver": "cadical195"},
+        {"solver": "cadical195", "pairs": "meet", "amo": "sequential"},
+        {"method": "cp-sat"}
+      ]
+    }
+  ]
+}

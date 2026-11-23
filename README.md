@@ -1,4 +1,4 @@
-# Solving the Social Golfer Problem Using SAT-Based Methods
+# SAT-Based Exact Solving for the Social Golfer Problem
 
 Bài tập lớn số 2 của Nguyen Viet Nhuong và Tran Cam Son. Chương trình tìm lịch khả thi cho \(g\) nhóm, \(p\) người mỗi nhóm và \(w\) tuần. Mỗi người chơi tham gia đúng một nhóm mỗi tuần, và mỗi cặp người chơi gặp tối đa một lần.
 
@@ -9,7 +9,7 @@ Chạy từ thư mục gốc. Môi trường tham chiếu dùng Python 3.13.15. 
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[exact,plots,test]"
+python -m pip install -e ".[exact,test]"
 python -m sgp doctor
 python -m pytest -q
 ~~~
@@ -37,34 +37,16 @@ python -m sgp solve 3 3 4 --method cp-sat
 - `--timeout` giới hạn giải. `--model-timeout` giới hạn khởi động, tạo và nạp mô hình. Lịch JSON dùng chỉ số người chơi từ 0 và chỉ được lưu sau khi xác thực.
 - `SAT` và `UNSAT` có mã thoát 0. `TIMEOUT`, `UNKNOWN`, `ERROR`, `INVALID` và `LICENSE_LIMIT` có mã thoát 2. Khi `validate` phát hiện lịch sai, mã thoát là 1.
 
-## Tái lập benchmark và biểu đồ
+## Tái lập benchmark
 
 ~~~powershell
-python -m sgp benchmark --config config/benchmark.json --output results-reproduction
-python -m sgp analyze --results results-reproduction --report-dir tmp/report-reproduction
+python -m sgp benchmark --config config/benchmark.json --output tmp/benchmark
+python -m sgp analyze --results tmp/benchmark
+python -m sgp benchmark --config config/benchmark_extended.json --output tmp/extended
+python -m sgp analyze --results tmp/extended
 ~~~
 
-Mỗi lệnh benchmark chạy tuần tự, một worker mỗi solver. Cấu hình công bố gồm 186 lượt trên 11 instance, với hai seed nếu API hỗ trợ. Chọn thư mục kết quả mới cho mỗi lần chạy. Nhật ký JSONL được ghi sau từng lượt. File CSV/JSON tổng hợp và kiểm tra đối chiếu được ghi khi kết thúc.
+Dùng thư mục đầu ra mới cho mỗi phiên. Mỗi solver chạy tuần tự với một worker. Lệnh `benchmark` ghi nhật ký JSONL sau từng lượt, lưu lịch SAT đã xác thực và đối chiếu các kết quả SAT/UNSAT trên cùng instance. Lệnh `analyze` tổng hợp số lượt theo trạng thái và trung vị thời gian giải của các lượt SAT/UNSAT vào `processed/summary.csv` và `processed/summary.json`.
 
-- [Dữ liệu CSV](results/raw/runs.csv), [dữ liệu JSON](results/raw/runs.json) và [thống kê tổng hợp](results/processed/summary.csv).
-- [Kết quả đối chiếu](results/processed/audit.json) và lịch JSON trong `results/solutions/`.
-- Biểu đồ PDF và PNG trong `results/figures/`, được tạo bằng cnsplots. Lệnh `analyze` tạo lại biểu đồ và bảng LaTeX từ dữ liệu gốc.
-
-186 lượt công bố gồm 113 SAT, 34 UNSAT, 23 TIMEOUT và 16 LICENSE_LIMIT. Ba instance lớn trong bộ *paper* không có quyết định trong ngân sách 5 giây. Báo cáo phân biệt rõ phiên chạy hết thời gian ở giai đoạn dựng CNF với giai đoạn giải.
-
-## Biên dịch báo cáo
-
-Báo cáo theo Elsevier CAS single-column do đề chính thức yêu cầu. Cài pdflatex, BibTeX, gói `els-cas-templates` và các phụ thuộc, bao gồm `wrapfig`, thông qua bản phân phối TeX. Có thể đặt lớp `cas-sc.cls` và `cas-common.sty` từ gói CAS chính thức trong một thư mục riêng rồi truyền `--tex-inputs <directory>`. [Gói CAS trên CTAN](https://ctan.org/pkg/els-cas-templates).
-
-~~~powershell
-python -m sgp analyze
-python scripts/build_report.py
-~~~
-
-File PDF tạo tại [output/pdf/sgp-report.pdf](output/pdf/sgp-report.pdf). Văn bản thảo luận trong `report/discussion.tex` diễn giải phiên đo công bố. Khi dùng một benchmark mới cho báo cáo, cập nhật diễn giải theo số đo mới và tạo dữ liệu ở thư mục `results/` của bản sao nghiên cứu.
-
-## Tài liệu dự án
-
-- [Phân tích yêu cầu](docs/requirements_analysis.md) đối chiếu đề với mã, kiểm thử và báo cáo.
-- [Đối chiếu sản phẩm cuối](docs/final_audit.md) ghi phạm vi, kết quả và giới hạn.
-- [Kho mã và dữ liệu](https://github.com/YwliF/BTLCK_KHMT).
+- [Phiên chính](results/raw/runs.csv) gồm 186 lượt trên 11 instance với 113 SAT, 34 UNSAT, 23 TIMEOUT và 16 LICENSE_LIMIT. [Lịch nghiệm](results/solutions/) · [Thống kê](results/processed/summary.csv).
+- [Phiên bổ sung](results/extended/raw/runs.csv) gồm 12 lượt trên ba instance với ngân sách giải 20 giây. Ba lượt tìm được lịch hợp lệ cho `8-4-5`, chín lượt hết thời gian. [Lịch nghiệm](results/extended/solutions/).

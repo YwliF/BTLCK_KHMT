@@ -10,7 +10,6 @@ dependencies = ["python-sat>=1.9.dev16", "psutil>=5.9"]
 
 [project.optional-dependencies]
 exact = ["gurobipy", "cplex", "docplex", "ortools"]
-plots = ["cnsplots==0.8.0", "matplotlib"]
 test = ["pytest"]
 
 [project.scripts]

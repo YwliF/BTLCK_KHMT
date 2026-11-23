@@ -41,9 +41,8 @@ def parser() -> argparse.ArgumentParser:
     batch.add_argument("--output", type=Path, default=Path("results"))
     batch.add_argument("--cpoptimizer")
 
-    analyze = commands.add_parser("analyze", help="summarize CSV/JSON and generate figures")
+    analyze = commands.add_parser("analyze", help="summarize benchmark results as CSV and JSON")
     analyze.add_argument("--results", type=Path, default=Path("results"))
-    analyze.add_argument("--report-dir", type=Path, default=Path("report"))
     return cli
 
 
@@ -82,7 +81,7 @@ def main() -> int:
             return 0 if benchmark(args.config, args.output, args.cpoptimizer) else 2
         from .analysis import analyze
 
-        analyze(args.results, args.report_dir)
+        analyze(args.results)
         return 0
     except (ValueError, OSError, KeyError, TypeError, ImportError) as error:
         cli.exit(2, f"error: {error}\n")
